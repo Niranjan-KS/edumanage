@@ -14,21 +14,7 @@ Get a glimpse of the EduManage application.
 
 ### 01. Main Dashboard
 
-<!-- Replace with your actual dashboard screenshot -->
-
-![EduManage Dashboard](screenshots/dashboard.png)
-
-### 02. Management Interface
-
-<!-- Replace with your actual management page screenshot -->
-
-![EduManage Management](screenshots/management.png)
-
-### 03. Additional Screens
-
-<!-- Add more screenshots as development progresses -->
-
-![EduManage Additional View](screenshots/additional-view.png)
+![EduManage Register](screenshots/registerpage.png)
 
 ---
 
