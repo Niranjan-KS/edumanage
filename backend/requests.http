@@ -1,0 +1,138 @@
+@base = http://localhost:5000/api
+@token = paste_token_from_login_here
+@studentId = paste_mongodb_student_id_here
+@courseId = paste_mongodb_course_id_here
+@subjectId = paste_mongodb_subject_id_here
+@attendanceId = paste_mongodb_attendance_id_here
+@feeId = paste_mongodb_fee_id_here
+@announcementId = paste_mongodb_announcement_id_here
+
+### Health
+GET {{base}}/health
+
+### Login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"admin@edumanage.test","password":"Admin@123"}
+
+### List / search / paginate students
+GET {{base}}/students?page=1&limit=10&search=arjun
+Authorization: Bearer {{token}}
+
+### Get student
+GET {{base}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Create student
+POST {{base}}/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"studentId":"STU2026999","firstName":"Demo","lastName":"Student","email":"demo.student@edumanage.test","program":"BCA","course":"{{courseId}}","semester":1,"status":"ACTIVE"}
+
+### Update student
+PUT {{base}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"phone":"9876543210","status":"ACTIVE"}
+
+### Delete student
+DELETE {{base}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Create course
+POST {{base}}/courses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"courseCode":"BTECH-AI","name":"BTech Artificial Intelligence","department":"Engineering","duration":4,"totalSemesters":8,"isActive":true}
+
+### Update course
+PUT {{base}}/courses/{{courseId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"description":"Updated programme description"}
+
+### Create subject
+POST {{base}}/subjects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"subjectCode":"CS999","name":"Advanced Web Systems","courseId":"{{courseId}}","semester":4,"credits":4,"isActive":true}
+
+### Mark attendance (single or records array)
+POST {{base}}/attendance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"records":[{"studentId":"{{studentId}}","subjectId":"{{subjectId}}","courseId":"{{courseId}}","semester":1,"date":"2026-09-19","status":"PRESENT"}]}
+
+### Update attendance
+PUT {{base}}/attendance/{{attendanceId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"status":"LEAVE"}
+
+### Create timetable entry
+POST {{base}}/timetable
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"courseId":"{{courseId}}","semester":1,"subjectId":"{{subjectId}}","facultyId":"paste_faculty_id","day":"MONDAY","startTime":"14:00","endTime":"15:00","room":"LAB-5"}
+
+### Create exam
+POST {{base}}/exams
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"Internal Assessment","courseId":"{{courseId}}","semester":1,"subjectId":"{{subjectId}}","examType":"INTERNAL","examDate":"2026-10-15","startTime":"10:00","endTime":"11:00","maximumMarks":100,"minimumMarks":40,"room":"EX-101"}
+
+### Create result (grade is calculated server-side)
+POST {{base}}/results
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"examId":"paste_exam_id","studentId":"{{studentId}}","subjectId":"{{subjectId}}","marksObtained":86,"maximumMarks":100}
+
+### Update result
+PUT {{base}}/results/paste_result_id
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"marksObtained":91,"maximumMarks":100}
+
+### Create fee
+POST {{base}}/fees
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"studentId":"{{studentId}}","academicYear":"2026-2027","semester":1,"feeType":"TUITION","totalAmount":45000,"paidAmount":0,"dueDate":"2026-10-30"}
+
+### Demo payment
+POST {{base}}/fees/{{feeId}}/pay
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"amount":12500,"paymentMethod":"UPI"}
+
+### Create announcement
+POST {{base}}/announcements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"Campus Update","description":"A test announcement.","audience":"ALL","priority":"IMPORTANT"}
+
+### Update announcement
+PUT {{base}}/announcements/{{announcementId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"priority":"URGENT"}
+
+### Delete announcement
+DELETE {{base}}/announcements/{{announcementId}}
+Authorization: Bearer {{token}}
